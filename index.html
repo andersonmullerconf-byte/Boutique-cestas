@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vale Boutique — Cestas Premium</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="logo.png" alt="Vale Boutique" class="logo">
+      <div>
+        <h1>Vale Boutique — Blumenau</h1>
+        <p class="slogan">A arte de presentear com elegância</p>
+      </div>
+    </div>
+    <div class="cart-btn" id="cartBtn">Carrinho (<span id="cart-count">0</span>)</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Surpreenda com cestas premium</h2>
+      <p>Escolha sua cesta, personalize a mensagem e finalize com pagamento seguro.</p>
+      <a href="#catalog" class="cta">Ver catálogo</a>
+    </section>
+
+    <section id="catalog" class="catalog">
+      <!-- Product cards inserted by JS -->
+    </section>
+
+    <section class="how">
+      <h3>Como funciona</h3>
+      <ul>
+        <li>Pedidos com 1 dia de antecedência</li>
+        <li>Entrega em Blumenau (taxa reduzida); Indaial, Timbó e Gaspar mediante taxa adicional</li>
+        <li>Pagamento via Mercado Pago (Pix, cartão, boleto)</li>
+      </ul>
+    </section>
+
+    <section id="checkout" class="checkout hidden">
+      <h3>Seu Pedido</h3>
+      <div id="cart-items"></div>
+      <div class="total">Total: <span id="cart-total">R$ 0,00</span></div>
+      <label>Nome do destinatário<br/><input id="buyer-name" placeholder="Nome completo"></label>
+      <label>Endereço de entrega<br/><input id="buyer-address" placeholder="Rua, número, bairro"></label>
+      <label>Data de entrega<br/><input id="delivery-date" type="date"></label>
+      <label>Mensagem (opcional)<br/><textarea id="buyer-note" rows="3"></textarea></label>
+      <button id="payBtn" class="btn-gold">Pagar com Mercado Pago</button>
+      <div id="payment-result" class="payment-result"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Vale Boutique • CNPJ 63.870.789/0001-51</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
