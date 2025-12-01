@@ -1,13 +1,13 @@
 // script.js - cart, UI and Mercado Pago preference creation
 const PRODUCTS = [
-  {id: 'oktober', title: 'Cesta Oktober', price: 17900, img: 'cesta_oktober.jpg', desc: 'Cerveja artesanal, pretzel, embutidos, queijo, chocolate, taça.'},
-  {id: 'colonial', title: 'Cesta Colonial', price: 18900, img: 'cesta_colonial.jpg', desc: 'Cuca, geleia, pão rústico, frutas, suco, manteiga, queijo.'},
-  {id: 'cucas', title: 'Cesta Vale das Cucas', price: 15900, img: 'cesta_vale_cucas.jpg', desc: 'Cuca grande, café, geleia, sachês de chá.'},
-  {id: 'love', title: 'Cesta Boutique Love', price: 26900, img: 'cesta_love.jpg', desc: 'Vinho importado, chocolates, tábua de frios, vela.'},
-  {id: 'sunrise', title: 'Cesta Boutique Sunrise', price: 19900, img: 'cesta_sunrise.jpg', desc: 'Pães artesanais, bolo, cappuccino, mel.'},
-  {id: 'supreme', title: 'Cesta Boutique Supreme', price: 34900, img: 'cesta_supreme.jpg', desc: 'Espumante, caixa gourmet, brie, geleia.'},
-  {id: 'natal', title: 'Cesta Natal Premium', price: 28900, img: 'cesta_natal.jpg', desc: 'Espumante moscatel, panettone, mix natalino.'},
-  {id: 'kit', title: 'Kit Fim de Ano', price: 19900, img: 'kit_fim_ano.jpg', desc: 'Espumante baby, chocolates, mix de nuts, vela.'}
+  {id: 'oktober', title: 'Cesta Oktober', price: 17900, img: 'public/cesta_oktober.jpg', desc: 'Cerveja artesanal, pretzel, embutidos, queijo, chocolate, taça.'},
+  {id: 'colonial', title: 'Cesta Colonial', price: 18900, img: 'public/cesta_colonial.jpg', desc: 'Cuca, geleia, pão rústico, frutas, suco, manteiga, queijo.'},
+  {id: 'cucas', title: 'Cesta Vale das Cucas', price: 15900, img: 'public/cesta_vale_cucas.jpg', desc: 'Cuca grande, café, geleia, sachês de chá.'},
+  {id: 'love', title: 'Cesta Boutique Love', price: 26900, img: 'public/cesta_love.jpg', desc: 'Vinho importado, chocolates, tábua de frios, vela.'},
+  {id: 'sunrise', title: 'Cesta Boutique Sunrise', price: 19900, img: 'public/cesta_sunrise.jpg', desc: 'Pães artesanais, bolo, cappuccino, mel.'},
+  {id: 'supreme', title: 'Cesta Boutique Supreme', price: 34900, img: 'public/cesta_supreme.jpg', desc: 'Espumante, caixa gourmet, brie, geleia.'},
+  {id: 'natal', title: 'Cesta Natal Premium', price: 28900, img: 'public/cesta_natal.jpg', desc: 'Espumante moscatel, panettone, mix natalino.'},
+  {id: 'kit', title: 'Kit Fim de Ano', price: 19900, img: 'public/kit_fim_ano.jpg', desc: 'Espumante baby, chocolates, mix de nuts, vela.'}
 ];
 
 const cart = {};
@@ -67,13 +67,11 @@ function renderCartItems(){
 document.getElementById('cartBtn').addEventListener('click', openCheckout);
 document.getElementById('payBtn').addEventListener('click', createPreference);
 
-// BUY NOW creates cart and opens preference
 function buyNow(id){
   cart[id]=1;
   openCheckout();
 }
 
-// createPreference calls backend /create_preference to get MercadoPago preference id
 async function createPreference(){
   const items = [];
   for(const id in cart){
@@ -97,7 +95,6 @@ async function createPreference(){
     });
     const data = await res.json();
     if(data.preference_id){
-      // Initialize MercadoPago and open checkout
       const mp = new window.MercadoPago('PUBLIC_KEY_HERE', {locale: 'pt-BR'});
       mp.checkout({ preference: { id: data.preference_id } }).open();
     } else {
@@ -108,5 +105,4 @@ async function createPreference(){
   }
 }
 
-// initialize
 renderCatalog();
